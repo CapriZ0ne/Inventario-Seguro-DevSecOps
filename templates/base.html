@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ titulo or "Inventario Seguro" }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+        a, button { cursor: pointer; }
+        .btn { display: inline-block; padding: 9px 14px; border: 1px solid #333; border-radius: 6px; text-decoration: none; background: #fff; color: #111; }
+        .danger { border-color: #8b0000; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+        label { display: block; margin-top: 14px; font-weight: bold; }
+        input, textarea { width: 100%; box-sizing: border-box; padding: 9px; margin-top: 5px; }
+        .flash { padding: 10px; margin: 10px 0; border: 1px solid #aaa; border-radius: 6px; }
+        .acciones { display: flex; gap: 8px; }
+        form.inline { display: inline; }
+        .muted { color: #666; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>Inventario Seguro</strong>
+        <a class="btn" href="{{ url_for('crear') }}">Nuevo producto</a>
+    </nav>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="flash">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block contenido %}{% endblock %}
+</body>
+</html>

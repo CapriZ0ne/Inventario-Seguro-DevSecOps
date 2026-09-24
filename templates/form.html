@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<form method="post" novalidate>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" maxlength="80" required
+           value="{{ producto['nombre'] if producto else '' }}">
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" maxlength="300" rows="5" required>{{ producto['descripcion'] if producto else '' }}</textarea>
+
+    <label for="cantidad">Cantidad</label>
+    <input id="cantidad" name="cantidad" type="number" min="0" max="100000" required
+           value="{{ producto['cantidad'] if producto else 0 }}">
+
+    <p>
+        <button class="btn" type="submit">Guardar</button>
+        <a class="btn" href="{{ url_for('index') }}">Cancelar</a>
+    </p>
+</form>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Productos</h1>
+
+{% if productos %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Cantidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in productos %}
+        <tr>
+            <td>{{ p["id"] }}</td>
+            <td>{{ p["nombre"] }}</td>
+            <td>{{ p["descripcion"] }}</td>
+            <td>{{ p["cantidad"] }}</td>
+            <td class="acciones">
+                <a class="btn" href="{{ url_for('editar', producto_id=p['id']) }}">Editar</a>
+                <form class="inline" action="{{ url_for('eliminar', producto_id=p['id']) }}" method="post">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn danger" type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">Todavía no hay productos registrados.</p>
+{% endif %}
+{% endblock %}

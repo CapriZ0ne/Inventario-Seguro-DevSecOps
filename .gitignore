@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+inventario.db
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
