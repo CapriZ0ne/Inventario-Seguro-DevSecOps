@@ -65,3 +65,7 @@ Abrir:
 8. Resultado de Gitleaks.
 9. Resultado de Trivy.
 10. Resultado de OWASP ZAP.
+
+## Control de versiones
+
+Este proyecto utiliza Git para gestionar y documentar los cambios realizados durante su desarrollo.
