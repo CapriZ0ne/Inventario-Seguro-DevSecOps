@@ -2,6 +2,7 @@
 
 ## Proyecto
 **Inventario Seguro**: aplicación web CRUD desarrollada con Python, Flask y SQLite.
+Inventario Seguro es un sistema web para controlar productos.
 
 Permite:
 - Crear productos.
