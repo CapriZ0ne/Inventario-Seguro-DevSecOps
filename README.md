@@ -1,8 +1,11 @@
 # Actividad 1 - Sistema de Automatización DevSecOps
 
 ## Proyecto
+
 **Inventario Seguro**: aplicación web CRUD desarrollada con Python, Flask y SQLite.
-Inventario Seguro es un sistema web para controlar productos.
+
+Inventario Seguro es una aplicación web Flask para administrar y controlar productos.
+
 
 Permite:
 - Crear productos.
@@ -66,3 +69,8 @@ Abrir:
 8. Resultado de Gitleaks.
 9. Resultado de Trivy.
 10. Resultado de OWASP ZAP.
+
+## Control de versiones
+
+Este proyecto utiliza Git para gestionar y documentar los cambios realizados durante su desarrollo.
+
