@@ -1,23 +1,20 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>{{ titulo }}</h1>
-<form method="post" novalidate>
-    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-
-    <label for="nombre">Nombre</label>
-    <input id="nombre" name="nombre" maxlength="80" required
-           value="{{ producto['nombre'] if producto else '' }}">
-
-    <label for="descripcion">Descripción</label>
-    <textarea id="descripcion" name="descripcion" maxlength="300" rows="5" required>{{ producto['descripcion'] if producto else '' }}</textarea>
-
-    <label for="cantidad">Cantidad</label>
-    <input id="cantidad" name="cantidad" type="number" min="0" max="100000" required
-           value="{{ producto['cantidad'] if producto else 0 }}">
-
-    <p>
-        <button class="btn" type="submit">Guardar</button>
-        <a class="btn" href="{{ url_for('index') }}">Cancelar</a>
-    </p>
-</form>
+<div class="form-panel panel">
+    <h1>{{ titulo }}</h1>
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" maxlength="80" minlength="2" required value="{{ producto['nombre'] if producto else '' }}">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" maxlength="300" rows="4" required>{{ producto['descripcion'] if producto else '' }}</textarea>
+        <label for="categoria">Categoría</label>
+        <input id="categoria" name="categoria" maxlength="40" required value="{{ producto['categoria'] if producto else 'General' }}">
+        <div class="dos-columnas">
+            <div><label for="cantidad">Cantidad</label><input id="cantidad" name="cantidad" type="number" min="0" max="100000" required value="{{ producto['cantidad'] if producto else 0 }}"></div>
+            <div><label for="stock_minimo">Stock mínimo</label><input id="stock_minimo" name="stock_minimo" type="number" min="0" max="100000" required value="{{ producto['stock_minimo'] if producto else 5 }}"></div>
+        </div>
+        <div class="acciones-form"><button class="btn btn-principal" type="submit">Guardar</button><a class="btn btn-secundario" href="{{ url_for('index') }}">Cancelar</a></div>
+    </form>
+</div>
 {% endblock %}

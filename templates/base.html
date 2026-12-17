@@ -3,35 +3,34 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
     <title>{{ titulo or "Inventario Seguro" }}</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; }
-        nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-        a, button { cursor: pointer; }
-        .btn { display: inline-block; padding: 9px 14px; border: 1px solid #333; border-radius: 6px; text-decoration: none; background: #fff; color: #111; }
-        .danger { border-color: #8b0000; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border-bottom: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
-        label { display: block; margin-top: 14px; font-weight: bold; }
-        input, textarea { width: 100%; box-sizing: border-box; padding: 9px; margin-top: 5px; }
-        .flash { padding: 10px; margin: 10px 0; border: 1px solid #aaa; border-radius: 6px; }
-        .acciones { display: flex; gap: 8px; }
-        form.inline { display: inline; }
-        .muted { color: #666; }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav>
-        <strong>Inventario Seguro</strong>
-        <a class="btn" href="{{ url_for('crear') }}">Nuevo producto</a>
-    </nav>
-
+<header class="barra">
+    <div class="barra-contenido">
+        <a class="marca" href="{{ url_for('index') }}">Inventario Seguro</a>
+        {% if g.usuario %}
+        <nav aria-label="Navegación principal">
+            <a href="{{ url_for('index') }}">Productos</a>
+            {% if g.usuario.rol == 'admin' %}<a href="{{ url_for('movimientos') }}">Movimientos</a>{% endif %}
+            <span class="usuario">{{ g.usuario.nombre }} · {{ 'Administrador' if g.usuario.rol == 'admin' else 'Consulta' }}</span>
+            <form method="post" class="inline" action="{{ url_for('logout') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-secundario" type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+        {% endif %}
+    </div>
+</header>
+<main class="contenedor">
     {% with mensajes = get_flashed_messages(with_categories=true) %}
         {% for categoria, mensaje in mensajes %}
-            <div class="flash">{{ mensaje }}</div>
+        <div class="alerta {{ categoria }}" role="status">{{ mensaje }}</div>
         {% endfor %}
     {% endwith %}
-
     {% block contenido %}{% endblock %}
+</main>
 </body>
 </html>

@@ -1,37 +1,41 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Productos</h1>
-
-{% if productos %}
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Descripción</th>
-            <th>Cantidad</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for p in productos %}
-        <tr>
-            <td>{{ p["id"] }}</td>
-            <td>{{ p["nombre"] }}</td>
-            <td>{{ p["descripcion"] }}</td>
-            <td>{{ p["cantidad"] }}</td>
-            <td class="acciones">
-                <a class="btn" href="{{ url_for('editar', producto_id=p['id']) }}">Editar</a>
-                <form class="inline" action="{{ url_for('eliminar', producto_id=p['id']) }}" method="post">
-                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-                    <button class="btn danger" type="submit">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-{% else %}
-<p class="muted">Todavía no hay productos registrados.</p>
-{% endif %}
+<section class="encabezado">
+    <div><h1>Inventario</h1><p class="muted">Consulta y controla las existencias de tus productos.</p></div>
+    {% if g.usuario.rol == 'admin' %}<a class="btn btn-principal" href="{{ url_for('crear') }}">+ Nuevo producto</a>{% endif %}
+</section>
+<div class="resumen" aria-label="Resumen del inventario">
+    <div class="tarjeta"><span>Productos</span><strong>{{ resumen.productos }}</strong></div>
+    <div class="tarjeta"><span>Unidades</span><strong>{{ resumen.unidades }}</strong></div>
+    <div class="tarjeta alerta-stock"><span>Stock bajo</span><strong>{{ resumen.stock_bajo }}</strong></div>
+    <div class="tarjeta"><span>Categorías</span><strong>{{ resumen.categorias }}</strong></div>
+</div>
+<section class="panel">
+    <div class="panel-cabecera"><h2>Productos</h2><span class="muted">{{ productos|length }} resultado(s)</span></div>
+    <form class="filtros" method="get">
+        <div><label for="q">Buscar</label><input id="q" name="q" placeholder="Nombre o descripción" maxlength="80" value="{{ busqueda }}"></div>
+        <div><label for="categoria">Categoría</label><select id="categoria" name="categoria"><option value="">Todas</option>{% for item in categorias %}<option value="{{ item.categoria }}" {% if categoria == item.categoria %}selected{% endif %}>{{ item.categoria }}</option>{% endfor %}</select></div>
+        <div><label for="stock">Stock</label><select id="stock" name="stock"><option value="">Todos</option><option value="bajo" {% if stock == 'bajo' %}selected{% endif %}>Stock bajo</option></select></div>
+        <button class="btn btn-principal" type="submit">Filtrar</button>
+        <a class="btn btn-secundario" href="{{ url_for('index') }}">Limpiar</a>
+    </form>
+    {% if productos %}
+    <div class="tabla-contenedor"><table>
+        <thead><tr><th>Producto</th><th>Categoría</th><th>Cantidad</th><th>Estado</th>{% if g.usuario.rol == 'admin' %}<th>Acciones</th>{% endif %}</tr></thead>
+        <tbody>
+            {% for p in productos %}
+            <tr>
+                <td><strong>{{ p.nombre }}</strong><span class="detalle">{{ p.descripcion }}</span></td>
+                <td>{{ p.categoria }}</td><td>{{ p.cantidad }} <span class="detalle">Mín. {{ p.stock_minimo }}</span></td>
+                <td>{% if p.cantidad <= p.stock_minimo %}<span class="estado bajo">Stock bajo</span>{% else %}<span class="estado normal">Disponible</span>{% endif %}</td>
+                {% if g.usuario.rol == 'admin' %}
+                <td class="acciones"><a class="btn btn-secundario" href="{{ url_for('editar', producto_id=p.id) }}">Editar</a>
+                    <a class="btn btn-peligro" href="{{ url_for('eliminar', producto_id=p.id) }}">Eliminar</a>
+                </td>{% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}<div class="vacio">No hay productos que coincidan con la consulta.</div>{% endif %}
+</section>
 {% endblock %}

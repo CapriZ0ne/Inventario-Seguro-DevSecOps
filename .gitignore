@@ -8,3 +8,9 @@ inventario.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+data/
+*.db
+*.db-*
+.env.*
+!.env.example

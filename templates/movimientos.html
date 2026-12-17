@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="encabezado"><div><h1>Movimientos</h1><p class="muted">Últimos 100 cambios registrados en el inventario (UTC).</p></div><a class="btn btn-secundario" href="{{ url_for('index') }}">Volver al inventario</a></div>
+<section class="panel tabla-contenedor">
+    {% if historial %}
+    <table>
+        <thead><tr><th>Fecha (UTC)</th><th>Usuario</th><th>Acción</th><th>Producto</th><th>Detalle</th></tr></thead>
+        <tbody>{% for m in historial %}<tr><td>{{ m.fecha }}</td><td>{{ m.usuario }}</td><td>{{ m.accion }}</td><td>{{ m.producto }}</td><td>{{ m.detalle }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% else %}<div class="vacio">Todavía no hay movimientos registrados.</div>{% endif %}
+</section>
+{% endblock %}

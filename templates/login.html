@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel login-panel">
+    <h1>Iniciar sesión</h1>
+    <p class="muted">Acceso autorizado al sistema de inventario.</p>
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" maxlength="50" autocomplete="username" required autofocus>
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" maxlength="128" autocomplete="current-password" required>
+        <button class="btn btn-principal btn-login" type="submit">Ingresar</button>
+    </form>
+</section>
+{% endblock %}
