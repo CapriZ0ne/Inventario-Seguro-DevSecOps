@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel form-panel">
+    <h1>Eliminar producto</h1>
+    <p>¿Confirmas que deseas eliminar <strong>{{ producto.nombre }}</strong>? Se registrará la operación en la bitácora.</p>
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div class="acciones-form"><button class="btn btn-peligro" type="submit">Confirmar eliminación</button><a class="btn btn-secundario" href="{{ url_for('index') }}">Cancelar</a></div>
+    </form>
+</section>
+{% endblock %}

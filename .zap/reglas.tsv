@@ -1,0 +1,6 @@
+# Las alertas de ZAP sin regla explícita conservan WARN y aparecen en el informe.
+10020	FAIL	Anti-clickjacking header ausente
+10021	FAIL	X-Content-Type-Options ausente
+10038	FAIL	Content Security Policy ausente
+10010	FAIL	Cookie sin HttpOnly
+10054	FAIL	Cookie sin SameSite
